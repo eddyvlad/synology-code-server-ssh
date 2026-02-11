@@ -1,0 +1,18 @@
+#!/usr/bin/with-contenv sh
+set -e
+
+# One-time, best-effort fix for SSH key permissions on startup.
+USER_NAME=${SSH_USER:-abc}
+GROUP_ID=${PGID:-100}
+
+sleep 10
+
+if [ -d /config ]; then
+  mkdir -p /config/.ssh
+  chmod 700 /config/.ssh 2>/dev/null || true
+  chmod 600 /config/.ssh/authorized_keys 2>/dev/null || true
+  chown -R "${USER_NAME}:${GROUP_ID}" /config/.ssh 2>/dev/null || true
+fi
+
+# Keep service alive so s6 does not restart it repeatedly.
+exec sleep infinity

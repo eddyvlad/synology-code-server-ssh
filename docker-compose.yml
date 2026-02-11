@@ -1,0 +1,31 @@
+services:
+  code-server:
+    build:
+      context: .
+      # On some NAS setups, build DNS can fail. Uncomment if needed:
+      # network: host
+    image: code-server-ssh:latest
+    container_name: code-server
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      # Optional plain-text web password (hash takes precedence if both are set)
+      # - PASSWORD=${PASSWORD}
+      - HASHED_PASSWORD=${HASHED_PASSWORD}
+      # Optional plain-text sudo password (hash takes precedence if both are set)
+      # - SUDO_PASSWORD=${SUDO_PASSWORD}
+      - SUDO_PASSWORD_HASH=${SUDO_PASSWORD_HASH}
+      - PROXY_DOMAIN=${PROXY_DOMAIN}
+      - DEFAULT_WORKSPACE=${DEFAULT_WORKSPACE}
+      - PWA_APPNAME=${PWA_APPNAME}
+      - EXTENSIONS_GALLERY={"serviceUrl":"https://marketplace.visualstudio.com/_apis/public/gallery","itemUrl":"https://marketplace.visualstudio.com/items"}
+      - SSH_USER=${SSH_USER}
+    volumes:
+      - ${CONFIG_PATH}:/config
+      # Optional: mount extra host folders into code-server
+      # - /path/on/host:/config/folders/project
+    ports:
+      - "${HOST_PORT}:8443"
+      - "${SSH_PORT}:22"
+    restart: unless-stopped

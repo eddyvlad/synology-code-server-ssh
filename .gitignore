@@ -1,0 +1,7 @@
+.env
+.env.local
+data/
+@eaDir
+**/@eaDir
+.DS_Store
+HANDOFF.md

@@ -1,0 +1,6 @@
+@eaDir
+**/@eaDir
+.DS_Store
+.git
+.gitignore
+data
